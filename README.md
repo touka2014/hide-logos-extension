@@ -17,7 +17,10 @@ Whether you're working in a public space, sharing your screen, or simply want a 
 ## ✨ Key Features
 
 *   **🎯 Per-Site Control**: Independently toggle preset logo, tab icon and tab title hiding for each website you visit.
-*   **🖱️ Custom Logo Picker (v3.1.0)** — Click a logo to remember it for this website. You can save several picks and undo them one at a time.
+*   **🖱️ Custom Logo Picker** — Click a logo and the extension remembers it for this website.
+*   **📌 Manage Picks (v3.2.0)** — See which picks are hidden on this page. Locate, replace or remove any pick, or undo a new pick right on the page.
+*   **⏸️ Temporary Pause** — Show the original page in one tab until you resume hiding or reload.
+*   **📦 Local Backup** — Save settings and picks to a JSON file. Restore missing items while keeping existing entries.
 *   **🌐 Global Defaults**: Set baseline preferences that apply to all sites without custom overrides.
 *   **🔕 Off by Default**: No sites are affected until you explicitly enable hiding — zero surprises.
 *   **🚫 Generic Logo Detection**: Optionally match common logo patterns in headers and navigation.
@@ -53,7 +56,7 @@ You can install the extension manually in Chromium 109 or later. No build step i
 4.  Click **Load unpacked**.
 5.  Select the cloned/downloaded directory containing `manifest.json`, then refresh your website tabs.
 
-**Updating from v3.0.0** — Replace the files in the same folder you originally loaded, click **Reload** on the extension card, and refresh your tabs to keep your settings.
+**Updating from v3.0.0 or v3.1.0** — Replace the files in the same folder you originally loaded, click **Reload** on the extension card, and refresh your tabs to keep your settings.
 
 ## 📖 Usage
 
@@ -68,13 +71,16 @@ You can install the extension manually in Chromium 109 or later. No build step i
 
 > **Note:** Per-site settings always take priority over global defaults. Resetting the switches preserves your manual picks.
 
-### Pick a logo to hide (v3.1.0)
+### Pick and manage logos (v3.2.0)
 
-1.  Under **More settings**, choose **Pick a logo to hide**. Move the pointer over the logo and click when the outline surrounds it. **Esc** or **Cancel** exits without saving.
-2.  Refresh or revisit the site. Matching logos are hidden automatically for that hostname, independently of the three switches above.
-3.  Choose **More settings → Undo last pick** to remove the most recent selection for this site. Repeat to undo earlier picks. If a redesign changes the logo, pick it again.
+1.  Choose **More settings → Pick a logo to hide**. On sites without a preset, you can also start at the top of the popup. Click when the outline surrounds the logo. **Esc** or **Cancel** exits without saving.
+2.  Click **Undo** at the bottom of the page to correct a new pick. Later, use **More settings → Undo last pick** to remove the most recent pick for this site. Repeat to undo earlier choices.
+3.  Open **More settings → Manage picks** to check each pick on this page. Choose **Locate** to see its position, **Pick again** to replace it, or **Remove** to delete it. Canceling a replacement keeps the original pick.
+4.  “No match here” can mean the logo is absent from this page or still loading. Reopen the popup after the page loads to check again. If the website has changed, pick the logo again.
 
-On the English MDN CSS page, the wordmark disappears on the next visit and the navigation stays in place.
+To see the original page, click **Show this tab temporarily**. Your settings and other tabs stay as they were. Click **Resume hiding** or reload the page to apply your settings again.
+
+The screenshots below are from v3.1.0. On the English MDN CSS page, the wordmark disappears on the next visit and the navigation stays in place.
 
 | Picking the wordmark | After reloading the page |
 | --- | --- |
@@ -87,6 +93,12 @@ On the English MDN CSS page, the wordmark disappears on the next visit and the n
 
 </details>
 
+### Back up or restore settings
+
+Under **More settings**, choose **Back up or restore settings** to check sync storage usage. Select **Save a local backup** to download a JSON file. To restore, select **Choose backup file**, review the counts and click **Add missing items**. Existing settings and picks are kept.
+
+The file contains site names and picked selectors, which may include personal information from a page. Keep it private and only import your own backups. If sync storage is full, remove unused picks or reset switches on sites you no longer use.
+
 ## 📂 Project Structure
 
 ```text
@@ -96,6 +108,8 @@ On the English MDN CSS page, the wordmark disappears on the next visit and the n
 ├── popup.html          # Extension popup UI (per-site + global controls)
 ├── popup.js            # Popup logic and per-site state management
 ├── popup.css           # Popup styles
+├── backup.html         # Backup and restore page
+├── backup.js           # Local export, import preview and merge
 ├── shared/             # Site matching and per-site settings
 ├── controllers/        # Logo picker, favicon and tab title masking
 ├── _locales/           # English and Simplified Chinese messages
@@ -120,7 +134,7 @@ On the English MDN CSS page, the wordmark disappears on the next visit and the n
 *   **Manifest V3**: Requires only the `storage` and `activeTab` permissions. Content scripts run on HTTP(S) pages.
 *   **Per-Site Storage**: Each site override and picked selector has its own key in `chrome.storage.sync`. Existing `siteSettings[hostname]` preferences remain readable. A leading `www.` is ignored, while other subdomains have separate settings.
 *   **Performance**: CSS hides matching elements, including logos added after navigation. Settings load asynchronously, so a logo can briefly appear on first render.
-*   **Error Handling**: The popup shows save failures and flags tabs that need a refresh. The picker works in the main document. Embedded frames and shadow trees may be out of reach.
+*   **Error Handling**: The popup reports save failures, tabs that need a refresh and possible icon replacement failures. Check the page and tab bar before sharing your screen. The picker works in the main document. Embedded frames and shadow trees may be out of reach.
 
 ## 🤝 Contributing
 
