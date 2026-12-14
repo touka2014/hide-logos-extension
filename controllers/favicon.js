@@ -15,6 +15,7 @@
     constructor(document) {
       this.document = document;
       this.originals = new Map();
+      this.fallback = null;
     }
 
     restoreLink(link, saved) {
@@ -30,6 +31,8 @@
     }
 
     apply() {
+      this.fallback?.remove();
+      this.fallback = null;
       const head = this.document.head;
       for (const [link, saved] of this.originals) {
         if (!head?.contains(link) || !link.matches(selector)) {
@@ -69,8 +72,23 @@
     }
 
     restore() {
+      if (!this.originals.size) return;
+      const head = this.document.head;
       for (const [link, saved] of this.originals) this.restoreLink(link, saved);
       this.originals.clear();
+      // Removing the only icon can leave Chromium's last transparent bitmap in the tab.
+      if (head && !head.querySelector(selector) && this.document.readyState === 'complete') {
+        const link = this.document.createElement('link');
+        link.rel = 'icon';
+        link.href = new URL('/favicon.ico', this.document.URL).href;
+        this.fallback = link;
+        head.append(link);
+        setTimeout(() => {
+          if (this.fallback !== link) return;
+          if (link.getAttribute('href') === new URL('/favicon.ico', this.document.URL).href) link.remove();
+          this.fallback = null;
+        }, 1500);
+      }
     }
   }
 

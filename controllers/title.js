@@ -14,6 +14,15 @@
       else title.textContent = saved.text;
     }
 
+    recordChanges(records) {
+      for (const { target } of records) {
+        const title = target.nodeType === 3 ? target.parentElement : target;
+        if (this.originals.has(title)) {
+          this.originals.set(title, { text: title.textContent, owned: false });
+        }
+      }
+    }
+
     apply() {
       const head = this.document.head;
       for (const [title, saved] of this.originals) {

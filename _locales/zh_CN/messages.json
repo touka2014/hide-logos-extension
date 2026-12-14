@@ -52,13 +52,27 @@
   "moreSettings": {
     "message": "更多设置"
   },
-  "pickLogo": { "message": "点选要隐藏的 Logo" },
-  "undoPick": { "message": "撤销上一次点选" },
-  "pickHint": { "message": "点击 Logo 即可在此网站隐藏它，按 Esc 取消。" },
-  "pickCancel": { "message": "取消" },
-  "pickDifferent": { "message": "请将指针移到 Logo 上，出现边框后再点击。" },
-  "pickSaveError": { "message": "未能保存此 Logo。可再次点击重试，或取消点选。" },
-  "pickUnavailable": { "message": "请刷新网页，再重新点选 Logo。" },
+  "pickLogo": {
+    "message": "点选要隐藏的 Logo"
+  },
+  "undoPick": {
+    "message": "撤销上一次点选"
+  },
+  "pickHint": {
+    "message": "点击框中的 Logo，按 Esc 取消。"
+  },
+  "pickCancel": {
+    "message": "取消"
+  },
+  "pickDifferent": {
+    "message": "请将指针移到 Logo 上，出现边框后再点击。"
+  },
+  "pickSaveError": {
+    "message": "同步存储已满，请删除不用的点选后重试。"
+  },
+  "pickUnavailable": {
+    "message": "请刷新网页，再重新点选 Logo。"
+  },
   "genericControlsLabel": {
     "message": "当前网站的补充规则"
   },
@@ -95,8 +109,12 @@
   "partialLogoStatus": {
     "message": "已隐藏$OPTIONS$。$NOTE$",
     "placeholders": {
-      "options": { "content": "$1" },
-      "note": { "content": "$2" }
+      "options": {
+        "content": "$1"
+      },
+      "note": {
+        "content": "$2"
+      }
     }
   },
   "appliedOne": {
@@ -136,7 +154,7 @@
     }
   },
   "siteUnsupported": {
-    "message": "支持隐藏标签页信息，可在「更多设置」中点选 Logo。"
+    "message": "本站暂无预设，可点选 Logo 或调整标签页。"
   },
   "globalAvailable": {
     "message": "仍可调整全局默认设置。"
@@ -161,5 +179,172 @@
   },
   "site_reddit": {
     "message": "Reddit"
+  },
+  "noMatch": {
+    "message": "本页暂未确认隐藏 Logo。可检查点选，或等网页加载后再试。"
+  },
+  "iconBlocked": {
+    "message": "网站可能阻止了替换图标，请检查标签栏。"
+  },
+  "pickCount": {
+    "message": "本页已隐藏 $HIDDEN$ 条点选，共 $TOTAL$ 条",
+    "placeholders": {
+      "hidden": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "managePicks": {
+    "message": "管理本站点选（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pickEntry": {
+    "message": "点选 $NUMBER$ · $STATE$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      },
+      "state": {
+        "content": "$2"
+      }
+    }
+  },
+  "matchHidden": {
+    "message": "已隐藏"
+  },
+  "matchVisible": {
+    "message": "已匹配，仍可见"
+  },
+  "matchMultiple": {
+    "message": "匹配多处，请检查"
+  },
+  "matchNone": {
+    "message": "本页未匹配"
+  },
+  "matchUnknown": {
+    "message": "页面不可用"
+  },
+  "locatePick": {
+    "message": "定位"
+  },
+  "repick": {
+    "message": "重选"
+  },
+  "deletePick": {
+    "message": "删除"
+  },
+  "located": {
+    "message": "点选位置"
+  },
+  "repickHint": {
+    "message": "点选新的 Logo，按 Esc 保留原规则。"
+  },
+  "pickDuplicate": {
+    "message": "已保存这条点选，请选择其他 Logo。"
+  },
+  "pickMissing": {
+    "message": "原点选已删除，请取消后重新打开弹窗。"
+  },
+  "picked": {
+    "message": "已隐藏 Logo"
+  },
+  "pickVisible": {
+    "message": "已保存点选，请检查 Logo 是否隐藏。"
+  },
+  "undoNow": {
+    "message": "撤销"
+  },
+  "undoError": {
+    "message": "撤销失败，请重试。"
+  },
+  "pause": {
+    "message": "临时显示此标签页的标识"
+  },
+  "resume": {
+    "message": "恢复隐藏"
+  },
+  "paused": {
+    "message": "已暂停"
+  },
+  "pausedNote": {
+    "message": "此标签页已暂停隐藏，刷新网页或点击下方按钮即可恢复。"
+  },
+  "capacity": {
+    "message": "同步存储将满（已用 $COUNT$ / 512 项），可删除不用的点选。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "storageFull": {
+    "message": "同步存储已满。可删除不用的点选，或重置不用的网站设置。"
+  },
+  "writeLimit": {
+    "message": "操作频繁，请稍后重试。"
+  },
+  "backup": {
+    "message": "备份与恢复设置"
+  },
+  "pickRetry": {
+    "message": "未能保存此 Logo。可再次点击重试，或取消点选。"
+  },
+  "backupNote": {
+    "message": "备份包含设置、网站域名和点选规则，可能带有个人信息。请妥善保管文件。"
+  },
+  "usage": {
+    "message": "同步存储 · $ITEMS$ / 512 项 · $SIZE$ / 100 KiB",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      },
+      "size": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportSettings": {
+    "message": "保存本地备份"
+  },
+  "importSettings": {
+    "message": "从文件恢复"
+  },
+  "importNote": {
+    "message": "选择你自己的 Hide Logos 备份文件（JSON）。仅添加缺少的设置和点选，已有内容会保留。"
+  },
+  "chooseFile": {
+    "message": "选择备份文件"
+  },
+  "previewImport": {
+    "message": "将添加 $ADD$ 项，保留已有的 $KEEP$ 项。",
+    "placeholders": {
+      "add": {
+        "content": "$1"
+      },
+      "keep": {
+        "content": "$2"
+      }
+    }
+  },
+  "confirmImport": {
+    "message": "确认添加"
+  },
+  "invalidFile": {
+    "message": "无法读取此备份，请选择有效的 Hide Logos 备份文件。"
+  },
+  "imported": {
+    "message": "已添加 $COUNT$ 项，打开的网页会自动更新。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

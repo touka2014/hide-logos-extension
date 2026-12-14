@@ -52,13 +52,27 @@
   "moreSettings": {
     "message": "More settings"
   },
-  "pickLogo": { "message": "Pick a logo to hide" },
-  "undoPick": { "message": "Undo last pick" },
-  "pickHint": { "message": "Click the logo to hide it on this website. Esc cancels." },
-  "pickCancel": { "message": "Cancel" },
-  "pickDifferent": { "message": "Move over the logo itself, then click its outline." },
-  "pickSaveError": { "message": "Couldn’t save this logo. Click it to retry or cancel." },
-  "pickUnavailable": { "message": "Refresh the website, then try picking a logo again." },
+  "pickLogo": {
+    "message": "Pick a logo to hide"
+  },
+  "undoPick": {
+    "message": "Undo last pick"
+  },
+  "pickHint": {
+    "message": "Click the outlined logo. Press Esc to cancel."
+  },
+  "pickCancel": {
+    "message": "Cancel"
+  },
+  "pickDifferent": {
+    "message": "Move over the logo itself, then click its outline."
+  },
+  "pickSaveError": {
+    "message": "Sync storage is full. Remove unused picks and try again."
+  },
+  "pickUnavailable": {
+    "message": "Refresh the website, then try picking a logo again."
+  },
   "genericControlsLabel": {
     "message": "Additional rules for this website"
   },
@@ -95,8 +109,12 @@
   "partialLogoStatus": {
     "message": "Hidden: $OPTIONS$. $NOTE$",
     "placeholders": {
-      "options": { "content": "$1" },
-      "note": { "content": "$2" }
+      "options": {
+        "content": "$1"
+      },
+      "note": {
+        "content": "$2"
+      }
     }
   },
   "appliedOne": {
@@ -136,7 +154,7 @@
     }
   },
   "siteUnsupported": {
-    "message": "Tab controls available · pick a logo in More settings"
+    "message": "No preset for this site. Pick a logo or adjust the tab options."
   },
   "globalAvailable": {
     "message": "Global defaults are still available."
@@ -161,5 +179,172 @@
   },
   "site_reddit": {
     "message": "Reddit"
+  },
+  "noMatch": {
+    "message": "No logo confirmed hidden here. Check your picks or try again after the page loads."
+  },
+  "iconBlocked": {
+    "message": "The site may block the replacement icon. Check the tab."
+  },
+  "pickCount": {
+    "message": "Picks hidden on this page · $HIDDEN$ of $TOTAL$",
+    "placeholders": {
+      "hidden": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "managePicks": {
+    "message": "Manage picks ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pickEntry": {
+    "message": "Pick $NUMBER$ · $STATE$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      },
+      "state": {
+        "content": "$2"
+      }
+    }
+  },
+  "matchHidden": {
+    "message": "Hidden"
+  },
+  "matchVisible": {
+    "message": "Matched but still visible"
+  },
+  "matchMultiple": {
+    "message": "Multiple matches · check this pick"
+  },
+  "matchNone": {
+    "message": "No match here"
+  },
+  "matchUnknown": {
+    "message": "Page unavailable"
+  },
+  "locatePick": {
+    "message": "Locate"
+  },
+  "repick": {
+    "message": "Pick again"
+  },
+  "deletePick": {
+    "message": "Remove"
+  },
+  "located": {
+    "message": "Picked location"
+  },
+  "repickHint": {
+    "message": "Pick a replacement. Esc keeps the original."
+  },
+  "pickDuplicate": {
+    "message": "Already picked. Choose a different logo."
+  },
+  "pickMissing": {
+    "message": "This pick was removed. Cancel and reopen the popup."
+  },
+  "picked": {
+    "message": "Logo hidden"
+  },
+  "pickVisible": {
+    "message": "Pick saved. Check whether the logo is hidden."
+  },
+  "undoNow": {
+    "message": "Undo"
+  },
+  "undoError": {
+    "message": "Couldn’t undo. Try again."
+  },
+  "pause": {
+    "message": "Show this tab temporarily"
+  },
+  "resume": {
+    "message": "Resume hiding"
+  },
+  "paused": {
+    "message": "Paused"
+  },
+  "pausedNote": {
+    "message": "Hiding paused in this tab until you resume or reload."
+  },
+  "capacity": {
+    "message": "Sync storage is almost full ($COUNT$ of 512 items). Remove unused picks to free space.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "storageFull": {
+    "message": "Sync storage is full. Remove unused picks or reset unused sites."
+  },
+  "writeLimit": {
+    "message": "Too many changes. Wait a minute and try again."
+  },
+  "backup": {
+    "message": "Back up or restore settings"
+  },
+  "pickRetry": {
+    "message": "Couldn’t save this logo. Click to retry or cancel."
+  },
+  "backupNote": {
+    "message": "A backup contains your settings, site names and picked selectors. These may include personal details. Keep the file private."
+  },
+  "usage": {
+    "message": "Sync storage · $ITEMS$ / 512 items · $SIZE$ / 100 KiB",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      },
+      "size": {
+        "content": "$2"
+      }
+    }
+  },
+  "exportSettings": {
+    "message": "Save a local backup"
+  },
+  "importSettings": {
+    "message": "Restore from a file"
+  },
+  "importNote": {
+    "message": "Choose your own Hide Logos JSON backup. Only missing settings and picks will be added. Existing entries will be kept."
+  },
+  "chooseFile": {
+    "message": "Choose backup file"
+  },
+  "previewImport": {
+    "message": "To add · $ADD$. Already saved · $KEEP$.",
+    "placeholders": {
+      "add": {
+        "content": "$1"
+      },
+      "keep": {
+        "content": "$2"
+      }
+    }
+  },
+  "confirmImport": {
+    "message": "Add missing items"
+  },
+  "invalidFile": {
+    "message": "Cannot read this backup. Choose a valid Hide Logos file."
+  },
+  "imported": {
+    "message": "Added · $COUNT$. Open tabs will update automatically.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

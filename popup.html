@@ -18,8 +18,11 @@
       <h2 id="currentSite" data-i18n="loading"></h2>
       <p id="supportNote" class="muted"></p>
       <div id="pageStatus" class="status" role="status" aria-live="polite" data-i18n="checkingPage"></div>
+      <p id="pickStatus" class="muted" hidden></p>
       <button id="quickHide" class="primary" data-i18n="quickHide" disabled></button>
+      <button id="pause" class="text-button" hidden></button>
     </section>
+    <p id="errorMessage" role="alert" hidden></p>
 
     <fieldset id="siteControls" disabled>
       <legend class="sr-only" data-i18n="siteControlsLabel"></legend>
@@ -47,6 +50,10 @@
           <button id="pickLogo" class="text-button" data-i18n="pickLogo"></button>
           <button id="undoPick" class="text-button" data-i18n="undoPick" hidden></button>
         </div>
+        <div id="manage" hidden>
+          <button id="manageTitle" type="button" aria-expanded="false" aria-controls="pickList"></button>
+          <div id="pickList" hidden></div>
+        </div>
         <label class="setting" for="siteGeneric">
           <span><span class="setting-name" data-i18n="genericRules"></span><small data-source="genericRules"></small></span>
           <input id="siteGeneric" type="checkbox" role="switch" data-site-field="genericRules" aria-describedby="genericNote">
@@ -61,8 +68,9 @@
         <label class="setting" for="globalTitle"><span data-i18n="tabTitle"></span><input id="globalTitle" type="checkbox" role="switch" data-global-field="hideTitle"></label>
         <label class="setting" for="globalGeneric"><span data-i18n="genericRules"></span><input id="globalGeneric" type="checkbox" role="switch" data-global-field="genericRules"></label>
       </fieldset>
+      <p id="capacity" class="hint" hidden></p>
+      <a id="backup" href="backup.html" target="_blank" rel="noopener" data-i18n="backup"></a>
     </details>
-    <p id="errorMessage" role="alert" hidden></p>
   </main>
   <footer data-i18n="footerNote"></footer>
   <script src="shared/sites.js"></script>

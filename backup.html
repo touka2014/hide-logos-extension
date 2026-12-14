@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="backup"></title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="backup-page">
+  <header class="app-header">
+    <img src="icons/icon48.png" alt="" width="32" height="32">
+    <h1 data-i18n="appName"></h1>
+  </header>
+  <main class="site-card">
+    <h2 data-i18n="backup"></h2>
+    <p id="usage" class="muted" role="status"></p>
+    <p data-i18n="backupNote"></p>
+    <button class="primary" id="export" data-i18n="exportSettings"></button>
+    <h3 data-i18n="importSettings"></h3>
+    <p data-i18n="importNote"></p>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <button id="choose" class="text-button" data-i18n="chooseFile"></button>
+    <p id="preview" role="status"></p>
+    <button class="primary" id="import" data-i18n="confirmImport" hidden></button>
+    <p id="errorMessage" role="alert" hidden></p>
+  </main>
+  <script src="shared/sites.js"></script>
+  <script src="shared/settings.js"></script>
+  <script src="backup.js"></script>
+</body>
+</html>
